@@ -12,9 +12,6 @@ import com.googlecode.lanterna.terminal.Terminal;
 
 import java.io.IOException;
 
-/*
-Manages Windows
- */
 public class Gui {
     private final Screen screen;
     private MultiWindowTextGUI gui;
@@ -35,7 +32,6 @@ public class Gui {
 
     public void close(Window window) throws IOException {
         window.close();
-//        return gui.removeWindow(window);
     }
 
     public void close() {

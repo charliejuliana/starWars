@@ -12,18 +12,12 @@ public class Database implements AutoCloseable {
         this.URL = URL;
     }
 
-    /*
-    Connects to the database
-     */
     public void connect() throws SQLException {
         if (connection == null || connection.isClosed()) {
             connection = DriverManager.getConnection(URL);
         }
     }
 
-    /*
-
-     */
     public Connection getConnection() {
         return connection;
     }

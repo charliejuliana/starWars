@@ -7,10 +7,13 @@ import models.Person;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class PeopleService {
     HttpClient starWarsClient;
     String baseUrl;
+    ArrayList<Person> results = new ArrayList<>();
+
 
     public PeopleService(HttpClient starWarsClient, String baseUrl) {
         this.starWarsClient = starWarsClient;
@@ -18,16 +21,13 @@ public class PeopleService {
     }
 
     public ArrayList<Person> getPeople() {
-        ArrayList<Person> results = new ArrayList<>();
-        People result;
+        if (results.size() != 0) return results;
+
+        Person[] result;
         String nextURL = "";
         try {
-            while (true) {
-                result = starWarsClient.getOne(baseUrl + nextURL, People.class);
-                results.addAll(result.results());
-                if (result.next() == null) break;
-                nextURL = result.next().substring(result.next().indexOf("?"));
-            }
+            result = starWarsClient.getOne(baseUrl, Person[].class);
+            results = new ArrayList<>(Arrays.asList(result));
             return results;
         } catch (IOException e) {
             throw new RuntimeException(e);
